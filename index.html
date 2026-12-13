@@ -18,8 +18,8 @@ h3{font-size:19px;line-height:1.35;font-weight:650;color:var(--indigo)}
 .brand{font-weight:750;color:var(--indigo);letter-spacing:.13em;text-transform:uppercase}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:54px 52px 46px;margin:0 -12px;border-radius:26px;color:#fff;background:linear-gradient(115deg,#282148 0%,#362e6b 62%,#51438d 100%);box-shadow:0 24px 65px #362e6b22}
 .hero:before{content:"";position:absolute;left:0;top:0;width:125px;height:6px;background:var(--terra);border-radius:0 0 7px 0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:center}
-.brainwrap{position:relative;height:430px;margin-right:-26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:18px;align-items:center}
+.brainwrap{position:relative;height:450px;margin-right:-34px}
 #brain{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 #brainstill{display:none}
 .kicker{color:#ffc483;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
@@ -37,12 +37,39 @@ section{margin-top:56px}
 .topic{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px 26px}
 .topic p{margin-top:8px}
 .topic.open{background:var(--soft);border-style:dashed;border-color:#b9aed3}
-.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
-.flow li{border-top:3px solid var(--terra);padding-top:14px}
-.flow .num{display:block;font:34px/1 Georgia,serif;color:var(--terra);margin-bottom:8px}
-.flow h3{margin:0 0 6px}
-.offer{background:#fff;border:1px solid var(--line);border-top:5px solid var(--terra);border-radius:17px;padding:34px 38px 32px}
-.offer dl{margin-top:16px}
+.steps{position:relative;overflow:hidden;margin-left:-12px;margin-right:-12px;padding:44px 52px 48px;border-radius:26px;color:#fff;background:linear-gradient(115deg,#282148 0%,#362e6b 62%,#51438d 100%);box-shadow:0 24px 65px #362e6b22}
+.steps h2{color:#fff;margin-bottom:0}
+.track{position:relative;margin-top:30px;--p:1;--n:56px}
+.rail{position:absolute;left:calc(var(--n)/2);right:-52px;top:calc(var(--n)/2 - 2px);height:4px;border-radius:4px;background:#ffffff1f}
+.rail i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#d47a20,#ffb465);transform:scaleX(var(--p));transform-origin:0 0}
+.rail b{position:absolute;top:50%;left:calc(var(--h,0)*100%);width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff3e2;box-shadow:0 0 0 5px #ffb46555,0 0 26px 10px #ff9a3c99;opacity:0}
+.flow{position:relative;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.flow li{display:flex;flex-direction:column}
+.flow .num{display:grid;place-items:center;width:var(--n);height:var(--n);border-radius:50%;font:700 20px/1 Inter,"Segoe UI",Arial,sans-serif;color:#221b35;background:#ffa94f;border:4px solid #362e6b;box-shadow:0 0 0 2px #ffa94f,0 0 24px #ff9a3c66;transition:background .35s,color .35s,box-shadow .35s}
+.flow .card{flex:1;margin-top:18px;padding:22px 22px 24px;border-radius:17px;background:#ffffff12;border:1px solid #ffffff2b;border-top:3px solid #ffa94f;transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2),background .4s,border-color .4s}
+.flow .card:hover{background:#ffffff1f;transform:translateY(-4px)}
+.flow svg{display:block;width:46px;height:46px;margin-bottom:12px;fill:none;stroke:#ffbd78;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.flow svg *{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s .15s ease-out}
+.flow h3{color:#fff;margin:0 0 6px}.flow p{color:#e8e3f5}
+.flow .wait .num{color:#cfc6ea;background:#41377a;box-shadow:0 0 0 2px #ffffff3d}
+.flow .wait .card{opacity:.35;transform:translateX(-26px);border-top-color:#ffffff2b}
+.flow .wait svg *{stroke-dashoffset:1}
+.flow .hit .num{animation:hit .9s ease-out}.flow .hit .card{background:#ffffff24}
+@keyframes hit{0%{box-shadow:0 0 0 2px #ffa94f,0 0 0 0 #ffa94fcc}100%{box-shadow:0 0 0 2px #ffa94f,0 0 0 26px #ffa94f00}}
+.offer{background:#fff;border:1px solid var(--line);border-top:5px solid var(--terra);border-radius:17px;scroll-margin-top:16px;transition:box-shadow .3s}
+.offer.closed:hover{box-shadow:0 16px 44px #362e6b24}
+.offer h2{margin:0;font-size:30px}
+.toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:28px 38px;border:0;border-radius:13px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.toggle:focus-visible{outline:3px solid var(--terra);outline-offset:-3px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:11px;background:#ee9c43;color:#221b35;font:650 16px/1.3 Inter,"Segoe UI",Arial,sans-serif}
+.toggle:hover .pill{background:#ffb465}
+.pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .35s}
+.closed .pill svg{transform:none}.closed .pill{animation:call 2.6s ease-out infinite}
+@keyframes call{0%{box-shadow:0 0 0 0 #ee9c4399}60%,100%{box-shadow:0 0 0 14px #ee9c4300}}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s ease}
+.foldin{overflow:hidden;min-height:0;padding:0 38px;transition:visibility .45s}.foldin dl{padding-bottom:30px}
+.closed .fold{grid-template-rows:0fr}.closed .foldin{visibility:hidden}
+.offer dl{margin-top:0}
 .offer dl div{display:grid;grid-template-columns:200px 1fr;gap:0 20px;padding:12px 0;border-bottom:1px solid var(--line)}
 .offer dt{font-weight:650;color:var(--indigo)}
 .offer .total{background:var(--indigo);border:0;border-radius:11px;padding:15px 20px;margin:14px -20px;font-size:19px}
@@ -50,7 +77,8 @@ section{margin-top:56px}
 .offer dl div:last-child{border-bottom:0;padding-bottom:0}.offer .brandline{grid-column:2}
 footer{display:flex;justify-content:flex-end;gap:16px;margin-top:18px;padding:18px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media screen and (max-width:960px){.hero{grid-template-columns:1fr}.brainwrap{height:300px;margin:0}}
-@media screen and (max-width:760px){.wrap{padding:0 18px}.hero{padding:36px 24px 20px;margin:0;border-radius:18px}h1{font-size:clamp(27px,8vw,36px);overflow-wrap:break-word}.brainwrap{height:260px}.topics,.flow{grid-template-columns:1fr}.offer{padding:24px 20px}.offer dl div{grid-template-columns:1fr;gap:2px}.offer .brandline{grid-column:1}.offer .total{margin:14px 0}}
+@media screen and (max-width:760px){.wrap{padding:0 18px}.hero{padding:36px 24px 20px;margin:0;border-radius:18px}h1{font-size:clamp(27px,8vw,36px);overflow-wrap:break-word}.brainwrap{height:260px}.topics,.flow{grid-template-columns:1fr}.steps{margin-left:0;margin-right:0;padding:30px 20px;border-radius:18px}.track{--n:44px;margin-top:22px}.flow .num{font-size:16px;position:absolute;left:0;top:0}.flow li{position:relative;padding-left:58px}.flow .card{margin-top:0;padding:18px}.flow .wait .card{transform:translateY(-14px)}.rail{left:calc(var(--n)/2 - 2px);right:auto;top:calc(var(--n)/2);bottom:0;width:4px;height:auto}.rail i{transform:scaleY(var(--p));background:linear-gradient(180deg,#d47a20,#ffb465)}.rail b{left:50%;top:calc(var(--h,0)*100%)}.toggle{padding:20px}.foldin{padding:0 20px}.foldin dl{padding-bottom:20px}.offer dl div{grid-template-columns:1fr;gap:2px}.offer .brandline{grid-column:1}.offer .total{margin:14px 0}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{
 @page{size:A4;margin:12mm 14mm}
 body{background:#fff;font-size:9.4pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -59,8 +87,9 @@ body{background:#fff;font-size:9.4pt;line-height:1.42;print-color-adjust:exact;-
 .kicker{font-size:8pt;margin-bottom:8px}h1{font-size:19pt;line-height:1.14}.subtitle{font-size:11.5pt;margin-top:8px}.lead{margin-top:7px;max-width:none}
 section{margin-top:15px}h2{font-size:15pt;margin-bottom:3px;break-after:avoid}h3{font-size:10pt;break-after:avoid}.intro{max-width:none}
 .topics{gap:8px;margin-top:9px}.topic{padding:8px 12px;border-radius:7px;break-inside:avoid}.topic p{margin-top:3px}
-.steps{break-before:page;margin-top:0}.flow{gap:16px;margin-top:10px}.flow li{border-top-width:2px;padding-top:7px;break-inside:avoid}.flow .num{font-size:17pt;margin-bottom:4px}.flow h3{margin:0 0 3px}
-.offer{margin-top:24px;padding:18px 24px 16px;border-radius:9px;break-inside:avoid;font-size:10pt}.offer dl{margin-top:8px}.offer dl div{grid-template-columns:150px 1fr;gap:0 16px;padding:8px 0}.offer .total{margin:9px -12px;padding:10px 12px;font-size:12.5pt;border-radius:6px}.offer .total dt{white-space:nowrap}
+.steps{break-before:page;margin:0;padding:16px 20px 18px;border-radius:10px;box-shadow:none}.track{--n:34px;margin-top:12px}.rail{right:-20px;height:3px}.rail i{transform:none}.rail b{display:none}.flow{gap:12px}
+.flow .num,.flow .wait .num{font-size:11pt;border-width:3px;color:#221b35;background:#ffa94f;box-shadow:0 0 0 1.5px #ffa94f;transition:none;animation:none}.flow .card,.flow .wait .card{margin-top:9px;padding:10px 12px;border-radius:8px;border-top:2px solid #ffa94f;opacity:1;transform:none;transition:none}.flow svg{width:24px;height:24px;margin-bottom:5px}.flow svg *,.flow .wait svg *{stroke-dasharray:none;stroke-dashoffset:0;transition:none}.flow h3{margin:0 0 3px}
+.offer{margin-top:20px;padding:15px 24px 13px;border-radius:9px;break-inside:avoid;font-size:10pt}.offer h2{font-size:15pt}.toggle{padding:0}.pill{display:none}.fold,.closed .fold{display:block}.foldin,.closed .foldin{visibility:visible;overflow:visible;padding:0}.offer dl{margin-top:8px}.foldin dl{padding:0}.offer dl div{grid-template-columns:150px 1fr;gap:0 16px;padding:8px 0}.offer .total{margin:9px -12px;padding:10px 12px;font-size:12.5pt;border-radius:6px}.offer .total dt{white-space:nowrap}
 footer{margin-top:14px;padding:8px 0 0;font-size:8.5pt}
 }
 </style></head>
@@ -68,7 +97,7 @@ footer{margin-top:14px;padding:8px 0 0;font-size:8.5pt}
 <div class="masthead"><span class="brand">Global Disruption</span><span>Institut »Jožef Stefan«</span></div>
 <main>
 <header class="hero"><div class="herotext"><p class="kicker">Ponudba</p><h1>Individualno mentorstvo za uporabo umetne inteligence pri raziskovalnem delu</h1><p class="subtitle">Pet ur individualnega mentorstva na konkretnih primerih iz vašega raziskovalnega dela</p><p class="lead">Mentorstvo je zasnovano tako, da izhaja iz vaših potreb, raziskovalnega področja in nalog, s katerimi se srečujete pri svojem delu. Skupaj bomo poiskali načine, kako lahko z uporabo umetne inteligence (UI) posamezne naloge opravite učinkoviteje, pri tem pa ohranite nadzor nad kakovostjo rezultatov.</p><p class="lead">Pridobljeno znanje, pripravljena navodila in razvita orodja boste lahko samostojno uporabljali tudi po zaključku mentorstva.</p>
-<div class="actions"><a class="btn main" href="Ponudba-mentorstvo-UI.pdf" download>Prenesi ponudbo v PDF</a><a class="btn ghost" href="#ponudba">Cena in pogoji izvedbe</a></div></div><div class="brainwrap" aria-hidden="true"><canvas id="brain"></canvas><img id="brainstill" alt=""></div></header>
+<div class="actions"><a class="btn main" href="Ponudba-mentorstvo-UI.pdf" download>Prenesi ponudbo v PDF</a><a class="btn ghost" href="#ponudba">Cena in pogoji izvedbe</a></div></div><div class="brainwrap" aria-hidden="true"><canvas id="brain" data-words='["Prilagoditev","Viri","Datoteke","Skills","Članek","Navodila","Veščine","Codex","Mentorstvo","Pomnilnik","Prijava","Pogovori","Claude Code","Zasebnost","Delovni postopek","Poročilo","Kakovost"]'></canvas><img id="brainstill" alt=""></div></header>
 
 <section aria-labelledby="t-teme"><h2 id="t-teme">Predlagane vsebine mentorstva</h2><p class="intro">Vsebino mentorstva bomo prilagodili vašim potrebam, predznanju in načinu dela. V nadaljevanju je predstavljenih nekaj možnih tem. Glede na razpoložljivi čas priporočam, da se podrobneje posvetimo eni ali dvema izbranima temama.</p>
 <div class="topics">
@@ -81,13 +110,14 @@ footer{margin-top:14px;padding:8px 0 0;font-size:8.5pt}
 </div></section>
 
 <section class="steps" aria-labelledby="t-potek"><h2 id="t-potek">Kako poteka mentorstvo?</h2>
-<ol class="flow">
-<li><h3><span class="num">01 —</span> Opredelitev potreb in izbor naloge</h3><p>Na uvodnem srečanju bomo pregledali vaše dosedanje izkušnje z uporabo UI, opredelili potrebe in izbrali nalogo, ki se ji bomo posvetili med mentorstvom.</p></li>
-<li><h3><span class="num">02 —</span> Praktično delo z vašim gradivom</h3><p>Na konkretnem primeru iz vašega raziskovalnega dela bomo preizkusili različne pristope, sproti vrednotili rezultate in iskali rešitve, ki najbolj ustrezajo vašemu načinu dela.</p></li>
-<li><h3><span class="num">03 —</span> Samostojna uporaba pridobljenega znanja</h3><p>Po zaključku mentorstva boste lahko samostojno uporabljali vse nastavitve, navodila, veščine in delovne postopke, ki jih bomo pripravili skupaj.</p></li>
-</ol></section>
+<div class="track"><span class="rail" aria-hidden="true"><i></i><b></b></span><ol class="flow">
+<li><span class="num">01</span><div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="20" cy="20" r="13"/><path pathLength="1" d="M30 30 42 42"/><path pathLength="1" d="m14 20 4.5 4.5L27 16"/></svg><h3>Opredelitev potreb in izbor naloge</h3><p>Na uvodnem srečanju bomo pregledali vaše dosedanje izkušnje z uporabo UI, opredelili potrebe in izbrali nalogo, ki se ji bomo posvetili med mentorstvom.</p></div></li>
+<li><span class="num">02</span><div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M11 5h18l8 8v30H11z"/><path pathLength="1" d="M29 5v8h8"/><path pathLength="1" d="M17 22h14M17 29h14M17 36h8"/></svg><h3>Praktično delo z vašim gradivom</h3><p>Na konkretnem primeru iz vašega raziskovalnega dela bomo preizkusili različne pristope, sproti vrednotili rezultate in iskali rešitve, ki najbolj ustrezajo vašemu načinu dela.</p></div></li>
+<li><span class="num">03</span><div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 41 19 27l8 7L42 13"/><path pathLength="1" d="M31 12h11v11"/></svg><h3>Samostojna uporaba pridobljenega znanja</h3><p>Po zaključku mentorstva boste lahko samostojno uporabljali vse nastavitve, navodila, veščine in delovne postopke, ki jih bomo pripravili skupaj.</p></div></li>
+</ol></div></section>
 
-<section class="offer" id="ponudba" aria-labelledby="t-ponudba"><h2 id="t-ponudba">Ponudba</h2>
+<section class="offer" id="ponudba" aria-labelledby="t-ponudba"><h2 id="t-ponudba"><button type="button" class="toggle" aria-expanded="true" aria-controls="ponudba-vsebina"><span>Ponudba</span><span class="pill"><span class="lbl">Zapri</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></span></button></h2>
+<div class="fold" id="ponudba-vsebina"><div class="foldin">
 <dl>
 <div><dt>Naročnik</dt><dd>Institut »Jožef Stefan«, Odsek za znanosti o okolju, Jamova cesta 39, 1000&nbsp;Ljubljana</dd></div>
 <div><dt>ID za DDV</dt><dd>SI55560822</dd></div>
@@ -96,35 +126,83 @@ footer{margin-top:14px;padding:8px 0 0;font-size:8.5pt}
 <div><dt>Cena brez DDV</dt><dd>1.000,00&nbsp;€</dd></div>
 <div><dt>DDV (22&nbsp;%)</dt><dd>220,00&nbsp;€</dd></div>
 <div class="total"><dt>Skupna cena z&nbsp;DDV</dt><dd>1.220,00&nbsp;€</dd></div>
-<div><dt>Plačilni pogoji</dt><dd>Plačilo se izvede vnaprej, najpozneje do 29.&nbsp;12.&nbsp;2026. Račun bo izdan prek portala UJP eRačun.</dd></div>
+<div><dt>Plačilni pogoji</dt><dd>Plačilo se izvede vnaprej, najpozneje do 21.&nbsp;12.&nbsp;2026. Račun bo izdan prek portala UJP eRačun.</dd></div>
 <div><dt>Izvedba mentorstva</dt><dd>Mentorstvo se začne po prejemu plačila. Termine srečanj, razporeditev ur in način izvedbe bomo uskladili z naročnikom.</dd></div>
 <div><dt>Pogoji za udeležbo</dt><dd>Za delo potrebujete računalnik in aktivno naročnino na izbrano orodje UI. Strošek naročnine ni vključen v ceno mentorstva.</dd></div>
 <div><dt>Ponudnik</dt><dd>ODOBRENO, Kristjan Zemljič s.&nbsp;p.<br>
 Kolodvorska cesta 2, 1290 Grosuplje<br>
 ID za DDV: SI61599964<br>
 Matična številka: 3983161000</dd><dd class="brandline">Ponudnik posluje pod blagovno znamko Global Disruption.</dd></div>
-</dl></section>
+</dl></div></div></section>
 </main>
 <footer><span>12.&nbsp;12.&nbsp;2026</span></footer>
 </div>
 <script>
+/* the offer box: closed until clicked; the button above and a #ponudba link open it; print always shows it */
+(function(){
+  const box=document.getElementById("ponudba"),btn=box.querySelector(".toggle"),lbl=box.querySelector(".lbl");
+  function set(open){box.classList.toggle("closed",!open);btn.setAttribute("aria-expanded",open);lbl.textContent=open?"Zapri":"Odpri";}
+  /* from a link: open at once, so the page can scroll all the way to the box */
+  function jump(){const f=box.querySelector(".fold");f.style.transition="none";set(true);void f.offsetHeight;setTimeout(()=>f.style.transition="",60);}
+  set(location.hash==="#ponudba");
+  btn.addEventListener("click",()=>set(box.classList.contains("closed")));
+  document.querySelectorAll('a[href="#ponudba"]').forEach(a=>a.addEventListener("click",jump));
+  addEventListener("hashchange",()=>{if(location.hash==="#ponudba")jump();});
+})();
+/* the steps: a light travels from left to right (top to bottom on a phone) and each step opens as it arrives.
+   After GIAM Delavnica 3, the step rail. Plays when it comes into view, then the light keeps passing. */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+  const track=document.querySelector(".track"),rail=track.querySelector(".rail"),head=rail.querySelector("b"),li=[...track.querySelectorAll("li")];
+  li.forEach(l=>l.classList.add("wait"));track.style.setProperty("--p",0);
+  const GO=1150,STAY=420,OUT=900,REST=3800;let first=true,run=false,seen=false,t0=0;
+  function stops(){const r=rail.getBoundingClientRect(),down=r.height>r.width;return li.map(l=>{const n=l.querySelector(".num").getBoundingClientRect();return Math.max(0,down?(n.top+n.height/2-r.top)/r.height:(n.left+n.width/2-r.left)/r.width);});}
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  function arrive(l){l.classList.remove("wait","hit");void l.offsetWidth;l.classList.add("hit");setTimeout(()=>l.classList.remove("hit"),900);}
+  function play(now){
+    const s=stops(),t=now-t0,end=2*GO+3*STAY+OUT;let h=s[0];
+    li.forEach((l,i)=>{const at=i*(GO+STAY);if(t>=at&&!l.done){l.done=true;arrive(l);}if(t>=at)h=s[i];if(i<2&&t>at+STAY&&t<at+STAY+GO)h=s[i]+(s[i+1]-s[i])*ease((t-at-STAY)/GO);});
+    const o=Math.max(0,Math.min(1,(t-2*GO-3*STAY)/OUT));if(o>0)h=s[2]+(1-s[2])*o;
+    track.style.setProperty("--h",h);if(first)track.style.setProperty("--p",h);head.style.opacity=o>0?1-o:1;
+    if(t<end)return requestAnimationFrame(play);
+    first=false;run=false;li.forEach(l=>l.done=false);setTimeout(go,REST);
+  }
+  function go(){if(run||!seen)return;run=true;t0=performance.now();requestAnimationFrame(play);}
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go();},{threshold:.35}).observe(track);
+})();
 /* The turning sphere of neurons with electric synapses: GIAM Delavnica 3/4, _build/assets/brain.js.
-   Here: light colours for the dark panel, no words on it. Click: a burst of sparks and a fast spin. */
+   Here: light colours for the dark panel; the words come from the topics of this offer. Click: a burst of sparks and a fast spin. */
 (function(){
   const cv=document.getElementById("brain"), ctx=cv.getContext("2d"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const COL=[[255,160,72],[176,160,255],[112,224,184],[116,206,240]], N=300, D=Math.max(2,Math.min(devicePixelRatio||1,2));
   let W=0,H=0,R=0,bolts=[],sparks=[],rotY=0,charge=0,mx=0,my=0,tx=0,ty=0,t0=performance.now(),next=0,seen=true,running=false;
-  function size(){const r=cv.getBoundingClientRect();if(!r.width)return;W=cv.width=r.width*D;H=cv.height=r.height*D;R=Math.min(W,H)*0.43;}
+  function size(){const r=cv.getBoundingClientRect();if(!r.width)return;W=cv.width=r.width*D;H=cv.height=r.height*D;R=Math.min(W,H)*0.41;}
   const pts=[],links=[];
   for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996,j=0.88+Math.random()*0.12;pts.push({x:Math.cos(th)*r*j,y:y*j,z:Math.sin(th)*r*j});}
   for(let i=0;i<N;i++)for(let k=i+1;k<N;k++){const a=pts[i],b=pts[k];if((a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2<0.045)links.push([i,k]);}
+  const WORDS=JSON.parse(cv.dataset.words), WN=WORDS.map((w,k)=>Math.round((k+.5)*N/WORDS.length)), FIRST=WORDS.indexOf("Mentorstvo");
+  const order=[FIRST,...WORDS.map((_,k)=>k).filter(k=>k!==FIRST).sort(()=>Math.random()-.5)];
+  let lit={k:-1,born:0,step:0},big=0;
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function labels(P,now){const u=W/cv.clientWidth||D,fs=big||Math.max(11.5*u,R*0.074),padX=fs*.6,h=fs*1.75;ctx.font=`600 ${fs}px Inter,"Segoe UI",Arial,sans-serif`;ctx.textBaseline="middle";
+    const L=WORDS.map((w,k)=>{const p=P[WN[k]],wd=ctx.measureText(w).width+padX*2,x=p.X>=W/2?p.X+6*D:p.X-6*D-wd;
+      return {k,w,p,wd,x:Math.max(2*D,Math.min(W-wd-2*D,x)),y:p.Y-h/2,a:Math.max(0,Math.min(1,(p.z+.1)/.5))};}).filter(l=>l.a>0);
+    const shown=[];L.sort((a,b)=>(b.k===lit.k)-(a.k===lit.k)||b.p.z-a.p.z).forEach(l=>{if(!shown.some(s=>l.x<s.x+s.wd+4*D&&s.x<l.x+l.wd+4*D&&l.y<s.y+h+3*D&&s.y<l.y+h+3*D))shown.push(l);});
+    shown.reverse().forEach(l=>{const c=COL[l.k%4],on=l.k===lit.k;
+      ctx.fillStyle=`rgba(${c},${l.a})`;ctx.beginPath();ctx.arc(l.p.X,l.p.Y,(on?4.2:2.6)*D,0,6.283);ctx.fill();
+      if(on){ctx.fillStyle=`rgba(${c},.22)`;ctx.beginPath();ctx.arc(l.p.X,l.p.Y,15*D,0,6.283);ctx.fill();}
+      rr(l.x,l.y,l.wd,h,h/2);ctx.fillStyle=on?`rgba(${c},${l.a})`:`rgba(43,35,78,${l.a*.88})`;ctx.fill();
+      ctx.lineWidth=1.2*D;ctx.strokeStyle=`rgba(${c},${l.a*(on?1:.6)})`;ctx.stroke();
+      ctx.fillStyle=on?`rgba(34,27,53,${l.a})`:`rgba(244,240,255,${l.a})`;ctx.fillText(l.w,l.x+padX,l.y+h/2+.5*D);});}
   const any=n=>Math.floor(Math.random()*n);
   function proj(p,ry,rx){const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
     let x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy,y=p.y*cx-z*sx;z=p.y*sx+z*cx;const s=1/(1.9-z*.6);return {X:W/2+x*R*s*1.6,Y:H/2+y*R*s*1.6,z,s};}
   function jag(a,b,seg){const out=[a];for(let i=1;i<seg;i++){const t=i/seg,off=(Math.random()-.5)*R*0.12,nx=-(b.Y-a.Y),ny=b.X-a.X,l=Math.hypot(nx,ny)||1;
     out.push({X:a.X+(b.X-a.X)*t+nx/l*off,Y:a.Y+(b.Y-a.Y)*t+ny/l*off});}out.push(b);return out;}
   function burst(x,y,n,c){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(1+Math.random()*3)*D;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-D,l:1,c:c||COL[i%4]});}}
-  function strike(P){let k=any(N);for(let n=0;n<40&&P[k].z<0.2;n++)k=any(N);const c=COL[any(4)];bolts.push({i:any(N),k,life:1,c,big:1});burst(P[k].X,P[k].Y,14,c);charge=Math.min(2.5,charge+0.35);}
+  /* the next word on the front lights up: a bolt runs to its neuron and it sparks */
+  function strike(P,now){for(let n=0;n<WORDS.length;n++){const w=order[(lit.step+n)%WORDS.length];if(P[WN[w]].z>0.25){lit={k:w,born:now,step:lit.step+n+1};break;}}
+    const k=WN[Math.max(0,lit.k)],c=COL[Math.max(0,lit.k)%4];bolts.push({i:any(N),k,life:1,c,big:1});burst(P[k].X,P[k].Y,14,c);charge=Math.min(2.5,charge+0.35);}
   function draw(now,dt){
     rotY+=(0.00028+charge*0.0014)*dt;tx+=(mx*0.6-tx)*.05;ty+=(my*0.5-ty)*.05;charge*=0.97;
     ctx.clearRect(0,0,W,H);
@@ -137,21 +215,23 @@ Matična številka: 3983161000</dd><dd class="brandline">Ponudnik posluje pod bl
     if(dt&&Math.random()<0.07+charge*0.25){const [i,k]=links[any(links.length)];let e=k;
       for(let s=0;s<3;s++){const nb=links.filter(l=>l[0]===e||l[1]===e),l=nb[any(nb.length)];e=l[0]===e?l[1]:l[0];}
       bolts.push({i,k:e,life:1,c:Math.random()<.6?COL[any(4)]:[255,255,255]});}
-    if(dt&&now>next){next=now+1700;strike(P);}
+    if(dt&&now>next){next=now+1700;strike(P,now);}
     bolts.forEach(b=>{const path=jag(P[b.i],P[b.k],b.big?9:5);
       [[6*D,0.14],[2.2*D,0.5],[D,1]].forEach(([w,a])=>{ctx.lineWidth=w;ctx.strokeStyle=`rgba(${b.c},${a*b.life})`;ctx.beginPath();path.forEach((q,n)=>n?ctx.lineTo(q.X,q.Y):ctx.moveTo(q.X,q.Y));ctx.stroke();});
       ctx.fillStyle=`rgba(255,190,120,${b.life})`;ctx.beginPath();ctx.arc(P[b.k].X,P[b.k].Y,3*D*b.life,0,6.283);ctx.fill();if(dt)b.life-=0.05;});
     bolts=bolts.filter(b=>b.life>0);
+    labels(P,now);
     sparks.forEach(s=>{if(dt){s.x+=s.vx;s.y+=s.vy;s.vy+=0.1*D;s.l-=0.024;}ctx.fillStyle=`rgba(${s.c},${Math.max(0,s.l)})`;ctx.beginPath();ctx.arc(s.x,s.y,1.9*D,0,6.283);ctx.fill();});
     sparks=sparks.filter(s=>s.l>0);
   }
   /* one still picture with sparks in it: for print, the PDF and people who prefer no motion */
-  function pose(){if(!W)size();bolts=[];sparks=[];draw(0,0);const P=pts.map(p=>proj(p,rotY+tx,0.28+ty));
-    for(let n=0;n<3;n++)strike(P);sparks.forEach(s=>{const q=2+Math.random()*9;s.x+=s.vx*q;s.y+=s.vy*q;s.l=.5+Math.random()*.5;});draw(0,0);charge=0;}
+  function pose(){if(!W)size();bolts=[];sparks=[];lit={k:-1,born:0,step:0};charge=0;
+    let best=-9,at=0;for(let a=0;a<6.28;a+=.05){const z=proj(pts[WN[FIRST]],a,.28).z;if(z>best){best=z;at=a;}}rotY=at-.25;tx=ty=0;const P=pts.map(p=>proj(p,rotY+tx,0.28+ty));
+    strike(P,0);for(let n=0;n<2;n++)bolts.push({i:any(N),k:any(N),life:1,c:COL[n+1],big:1});sparks.forEach(s=>{const q=2+Math.random()*9;s.x+=s.vx*q;s.y+=s.vy*q;s.l=.5+Math.random()*.5;});draw(0,0);charge=0;}
   function frame(now){if(!seen||still){running=false;return}running=true;const dt=Math.max(1,Math.min(50,now-t0));t0=now;if(W)draw(now,dt);else size();requestAnimationFrame(frame);}
   const start=()=>{if(!running&&!still){running=true;t0=performance.now();requestAnimationFrame(frame);}};
   /* the print picture: a square still, drawn once */
-  W=H=cv.width=cv.height=900;R=W*0.43;pose();document.getElementById("brainstill").src=cv.toDataURL("image/png");W=0;
+  W=H=cv.width=cv.height=1000;R=W*0.41;big=44;pose();big=0;document.getElementById("brainstill").src=cv.toDataURL("image/png");W=0;
   size();pose();start();
   addEventListener("resize",()=>{if(matchMedia("print").matches)return;size();pose();});
   if("IntersectionObserver" in window)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)start();}).observe(cv);
